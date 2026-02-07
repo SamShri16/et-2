@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<h1>💸 Expense Tracker</h1>
+
+<form method="POST" action="/add">
+    <input name="title" placeholder="Title" required>
+    <input name="amount" type="number" step="0.01" placeholder="Amount" required>
+    <input name="category" placeholder="Category" required>
+    <button>Add</button>
+</form>
+
+<h2>Total: ₹{{ total }}</h2>
+
+<table>
+<tr>
+<th>Title</th><th>Amount</th><th>Category</th><th>❌</th>
+</tr>
+
+{% for e in expenses %}
+<tr>
+<td>{{ e[1] }}</td>
+<td>₹{{ e[2] }}</td>
+<td>{{ e[3] }}</td>
+<td><a href="/delete/{{ e[0] }}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+
+<canvas id="chart"></canvas>
+
+<script>
+new Chart(document.getElementById("chart"), {
+type: "bar",
+data: {
+labels: [{% for e in expenses %}"{{ e[3] }}",{% endfor %}],
+datasets: [{
+label: "Expenses",
+data: [{% for e in expenses %}{{ e[2] }},{% endfor %}]
+}]
+}
+});
+</script>
+
+<a href="/logout">Logout</a>
+</body>
+</html>
